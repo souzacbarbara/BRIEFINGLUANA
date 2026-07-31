@@ -98,6 +98,47 @@
             opacity: 0.95;
         }
 
+        .welcome-section .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        /* BARRA DE PROGRESSO */
+        .progress-container {
+            background: var(--cinza-claro);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--preto);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #E0E0E0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--laranja) 0%, #FF8C2B 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
         /* FORMULÁRIO */
         .form-container {
             background: var(--branco);
@@ -107,11 +148,43 @@
             margin-bottom: 40px;
         }
 
+        .section-divider {
+            margin: 50px 0;
+            padding: 30px 0;
+            border-top: 3px solid var(--laranja-claro);
+            border-bottom: 3px solid var(--laranja-claro);
+        }
+
+        .section-number {
+            display: inline-block;
+            background: var(--laranja);
+            color: var(--branco);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            line-height: 50px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 106, 0, 0.3);
+        }
+
         .section-title {
             font-size: 28px;
             color: var(--preto);
             font-weight: 800;
             margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 500;
         }
 
         .question-group {
@@ -120,18 +193,45 @@
             background: var(--cinza-claro);
             border-radius: 8px;
             border-left: 4px solid var(--laranja);
+            transition: all 0.3s ease;
+        }
+
+        .question-group:hover {
+            box-shadow: 0 5px 20px rgba(255, 106, 0, 0.1);
+            transform: translateX(5px);
         }
 
         .question-label {
             font-weight: 700;
             color: var(--preto);
             margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 16px;
         }
 
+        .required {
+            color: var(--laranja);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* INPUTS */
         textarea,
         input[type="text"],
-        input[type="email"] {
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select {
             width: 100%;
             padding: 14px 16px;
             border: 2px solid #E0E0E0;
@@ -140,82 +240,79 @@
             font-size: 15px;
             color: var(--preto);
             background: var(--branco);
+            transition: all 0.3s ease;
             margin-top: 8px;
+        }
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--laranja);
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.1);
         }
 
         textarea {
             resize: vertical;
             min-height: 120px;
+            font-size: 14px;
         }
 
-        /* BOTÃO DE ENVIO */
-        .button-container {
-            text-align: center;
-            margin-top: 30px;
+        /* CHECKBOXES E RADIOS */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 12px;
         }
 
-        .btn-submit {
-            background: linear-gradient(135deg, var(--laranja) 0%, #FF8C2B 100%);
-            color: var(--branco);
-            border: none;
-            padding: 16px 50px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 8px;
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--branco);
+            border-radius: 6px;
+            border: 2px solid #E0E0E0;
             cursor: pointer;
-            box-shadow: 0 10px 20px rgba(255, 106, 0, 0.2);
             transition: all 0.3s ease;
         }
 
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px rgba(255, 106, 0, 0.4);
+        .checkbox-item:hover,
+        .radio-item:hover {
+            border-color: var(--laranja);
+            background: var(--laranja-claro);
         }
-    </style>
-</head>
-<body>
 
-    <header class="header">
-        <div class="header-content">
-            <div class="logo-header">Briefing <span>Estratégico</span></div>
-            <div class="tagline">Luana Antunes | Bárbara Cordova</div>
-        </div>
-    </header>
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--laranja);
+            flex-shrink: 0;
+        }
 
-    <div class="container">
-        <div class="welcome-section">
-            <h1>Seja Bem-Vinda!</h1>
-            <p>Por favor, preencha as informações abaixo detalhadamente para que possamos traçar a melhor estratégia para o seu projeto.</p>
-        </div>
+        .checkbox-item label,
+        .radio-item label {
+            cursor: pointer;
+            flex-grow: 1;
+            color: var(--preto);
+            font-weight: 500;
+            margin: 0;
+        }
 
-        <!-- O FORMULÁRIO DO FORMSPREE COMEÇA AQUI -->
-        <form action="https://formspree.io" method="POST" class="form-container">
-            
-            <h2 class="section-title">Dados Iniciais</h2>
-            <br>
+        /* BOTÕES */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
 
-            <div class="question-group">
-                <label class="question-label">Seu Nome Completo:</label>
-                <input type="text" name="nome" placeholder="Digite seu nome" required>
-            </div>
-
-            <div class="question-group">
-                <label class="question-label">Seu Melhor E-mail:</label>
-                <input type="email" name="email" placeholder="nome@exemplo.com" required>
-            </div>
-
-            <div class="question-group">
-                <label class="question-label">Fale um pouco sobre o seu negócio e objetivos:</label>
-                <textarea name="objetivos" placeholder="Escreva aqui os principais desafios e metas do seu projeto..." required></textarea>
-            </div>
-
-            <div class="button-container">
-                <button type="submit" class="btn-submit">Enviar Briefing</button>
-            </div>
-
-        </form>
-        <!-- O FORMULÁRIO DO FORMSPREE TERMINA AQUI -->
-    </div>
-
-</body>
-</html>
+        button {
+            padding: 16px 40px;
+            font-s
